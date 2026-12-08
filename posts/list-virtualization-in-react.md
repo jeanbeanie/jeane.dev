@@ -5,7 +5,7 @@ description: "A working example built from scratch, plus when not to use it"
 slug: "list-virtualization-in-react"
 ---
 
-If you need to scroll through rows of data without displaying the entire array at once, virtualization is a good concept to have in your back pocket. A scrollable list of thousands of items could mean thousands of individual DOM nodes, causing the browser to lag instead of looking smooth and polished. Virtualization is rendering a subset of a bigger dataset (which remains in memory/state), while still managing the entire dataset behind the scenes. You display a certain number of visible rows in a height constrained DOM container, and calculate which rows should be displayed by looking at the scrollTop, row height, and the viewport container height.  
+If you need to scroll through rows of data without displaying the entire array at once, virtualization is a good concept to have in your back pocket. A scrollable list of thousands of items could mean thousands of individual DOM nodes, causing the browser to lag instead of looking smooth and polished. Virtualization is rendering a subset of a bigger dataset (which remains in memory/state), while still managing the entire dataset behind the scenes. You display a certain number of visible rows in a height constrained DOM container, and calculate which rows should be displayed by looking at the scrollTop, row height, and the viewport container height.
 
 ![A regular list rendering 10,000 rows in the DOM next to a virtualized list rendering 14 rows](/virtualization_demo.gif)
 
@@ -18,16 +18,16 @@ We will need a variable to hold which items to display from the larger array, le
 ```
     const ROW_HEIGHT = 50;
     const VIEWPORT_HEIGHT = 500;
-    
+
     // generate an array of labeled items
     const TOTAL_ROWS = 10000;
     const items = Array.from({ length: TOTAL_ROWS }, (_, i) => `Row number ${i}`);
 
     // the height of the whole list, as if every row existed
     const totalHeight = ROW_HEIGHT*TOTAL_ROWS;
-    
+
     const visible = items.slice(start, end);
-    
+
     // how far down to push the rendered rows so they line up
     const offsetY = ROW_HEIGHT*start;
 ```
@@ -46,7 +46,7 @@ return(
 )
 ```
 
-### The example that helped it click for me: 
+### The example that helped it click for me:
 
 Imagine a long ruler showing the entire list of rows, with a mark for every pixel, 500,000 marks in this example, split every 50 (row height) so you can easily see the 10,000 rows all along the ruler. We can put a little window that we can slide up and down the ruler to represent the rows we want to be visible in our viewport.
 
@@ -59,7 +59,6 @@ The top of the window sits at scrollTop, and the bottom edge of this window is a
     const start = Math.floor(scrollTop/ROW_HEIGHT);
 ```
 
-
 `end` is the same idea as `start`, but for the bottom edge of the window (scrollTop + viewport height), divided by row height, and this time rounded **up**. If that comes out to 112.3, the bottom edge is 30% of the way down row 112, so row 112 is partly visible and has to be drawn. But `slice` stops _before_ `end`, so to include index 112, `end` has to be 113. Rounding down would give 112, which leaves row 112 out and shows a blank strip at the bottom. (If it had come out to exactly 112, the edge sits right at the top of row 112 with none of it showing, so `end` would correctly stay 112.)
 
 ```
@@ -67,9 +66,9 @@ The top of the window sits at scrollTop, and the bottom edge of this window is a
     const end = Math.ceil((VIEWPORT_HEIGHT+scrollTop)/ROW_HEIGHT);
 ```
 
-This is why we use Math.floor for the `start` and Math.ceil for the `end`. Both ensure that we include any row that is even *partially* visible.
+This is why we use Math.floor for the `start` and Math.ceil for the `end`. Both ensure that we include any row that is even _partially_ visible.
 
-We now have all the pieces to build our virtual list, but we can improve upon it by adding overscan. Since React doesn't update immediately, if we were to quickly scroll through the list with our current formula that only slices out the *exact* amount of rows from the total array, you may notice the top and bottom of the list showing a blank space. This discrepancy makes the list update look less smooth than the scrolling actually is. 
+We now have all the pieces to build our virtual list, but we can improve upon it by adding overscan. Since React doesn't update immediately, if we were to quickly scroll through the list with our current formula that only slices out the _exact_ amount of rows from the total array, you may notice the top and bottom of the list showing a blank space. This discrepancy makes the list update look less smooth than the scrolling actually is.
 
 We can add a variable `OVERSCAN` to represent the number of rows we want to use as a buffer:
 
@@ -78,19 +77,18 @@ We can add a variable `OVERSCAN` to represent the number of rows we want to use 
     const OVERSCAN = 3;
 ```
 
-
 And then update our `start` and `end` to use that buffer (I'm splitting out the vars for readability):
 
 ```
       // the index of the first row to render
       const rawStart = Math.floor(scrollTop/ROW_HEIGHT);
-      
+
       // the start shouldn't be able to go below our first index 0
       const start = Math.max(0, rawStart - OVERSCAN);
 
       // the end index (exclusive, like the end of array.slice)
       const rawEnd = Math.ceil((VIEWPORT_HEIGHT+scrollTop)/ROW_HEIGHT);
-      
+
       // the end shouldn't be able to go past the last index
       const end = Math.min(items.length, rawEnd + OVERSCAN);
 ```
@@ -123,18 +121,18 @@ Let's pull everything together now. Here is a working code example of a virtual 
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
   <style>
     body { font-family: Arial, sans-serif; margin: 24px; }
-    .viewport { 
-        height: 500px; 
-        width: 360px; 
-        overflow-y: auto; 
+    .viewport {
+        height: 500px;
+        width: 360px;
+        overflow-y: auto;
         border: 2px solid #1F3B57;
     }
-    .row { 
-        height: 50px; 
-        box-sizing: border-box; 
-        border-bottom: 1px solid #ddd; 
-        padding: 0 12px; 
-        display: flex; 
+    .row {
+        height: 50px;
+        box-sizing: border-box;
+        border-bottom: 1px solid #ddd;
+        padding: 0 12px;
+        display: flex;
         align-items: center;
     }
     .stats { margin-top: 12px; font-size: 14px; }
@@ -152,13 +150,13 @@ Let's pull everything together now. Here is a working code example of a virtual 
     const TOTAL_ROWS = 10000;
     // a buffer of rows for the bottom and top of the visible list
     const OVERSCAN = 3;
-    
+
     // generate an array of labeled items
     const items = Array.from({ length: TOTAL_ROWS }, (_, i) => `Row number ${i}`);
 
     function VirtualList() {
       const [scrollTop, setScrollTop] = useState(0);
-      
+
       // the height of the whole list, as if every row existed
       const totalHeight = ROW_HEIGHT*TOTAL_ROWS;
 
@@ -201,6 +199,7 @@ Let's pull everything together now. Here is a working code example of a virtual 
 ```
 
 ### Virtualization Libraries
+
 You definitely don't have to build virtual lists by hand every time. Below are two of the most popular options:
 
 **[react-window](https://github.com/bvaughn/react-window)** is small and simple. Its `List` and `Grid` components handle the math we just built, and the row height can be a fixed number, a function that returns a height for each row, or a hook (`useDynamicRowHeight`) that measures rows as they render. It's a good place to start if you want a lightweight virtual list out the box.
@@ -208,12 +207,12 @@ You definitely don't have to build virtual lists by hand every time. Below are t
 **[TanStack Virtual](https://tanstack.com/virtual)** is headless, meaning it hands you the numbers (which items to render and where to place them) and you write the markup and styling yourself. It's more flexible, but takes a little more setup. It has adapters for React, Vue, Svelte, Solid, Lit, and Angular. It's robust, supporting vertical, horizontal, and grid layouts, and it can measure rows of different heights after they render (using `measureElement`).
 
 ### When NOT To Use DOM Virtualization
+
 - **Browser search (Ctrl+F) can't find rows that aren't rendered.** Only the visible rows exist in the DOM, so find in page can't see the rest. If users need to search the whole list, give them a search box or filter, or use pagination.
 - **Deep links are more annoying.** If someone needs a link straight to the start of the 4th "page," pagination can put that in the URL as a query parameter (`?page=4`) and the state is simple to manage. You can scroll to an index based on the URL with virtualization too, but it will be more work.
 - **Variable row heights remove the simplicity of our formulas.** The math depends on knowing how tall things are. When the heights of rows are unknown, libraries have to estimate first, measure after the rows render, then adjust. Estimating incorrectly can make the scrollbar and/or scroll position jump, so fixed heights are the easy case for virtual lists.
 - **Accessibility and keyboard navigation will need extra care.** Screen readers and the tab key can only reach the rows that exist in the DOM, and rows come and go as you scroll with a virtual list. You will have to ensure whatever library you choose handles this properly.
 - **Select all and print only include what's actually rendered.**
 - **If you have a small list to render you probably don't need it.** If you only have a few hundred simple rows, the browser will scroll them smoothly, and virtualization is just overkill at that point. It's important to actually test your code for performance instead of optimizing for the sake of it.
-
 
 Whether you decide to build a custom virtualization solution from scratch or opt for an established library, you now have the tools to ensure scrolling through a gajillion items doesn't blow up the browser. Feel free to ask questions or leave feedback on [GitHub](https://github.com/jeanbeanie), [X](https://x.com/onlyjeanbean), or [Instagram](https://instagram.com/onlyjeanbean), or see more of my work at [jeane.dev](https://jeane.dev). 🌸

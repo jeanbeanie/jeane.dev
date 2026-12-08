@@ -17,13 +17,13 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Command       | Description              |
-| ------------- | ------------------------ |
-| `pnpm dev`    | Start the dev server     |
-| `pnpm build`  | Create a production build |
-| `pnpm start`  | Serve the production build |
-| `pnpm test`   | Run tests with Vitest    |
-| `pnpm lint`   | Lint with ESLint         |
+| Command      | Description                |
+| ------------ | -------------------------- |
+| `pnpm dev`   | Start the dev server       |
+| `pnpm build` | Create a production build  |
+| `pnpm start` | Serve the production build |
+| `pnpm test`  | Run tests with Vitest      |
+| `pnpm lint`  | Lint with ESLint           |
 
 ## License
 

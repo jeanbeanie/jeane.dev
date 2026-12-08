@@ -5,13 +5,23 @@ import { Html, Head, Main, NextScript } from "next/document";
 export default function Document() {
   return (
     <Html lang="en">
-          <Head>
-              <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-              <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+      <Head>
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="32x32"
+          href="/favicon-32x32.png"
+        />
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="512x512"
+          href="/favicon-512.png"
+        />
 
-              <script
-                  dangerouslySetInnerHTML={{
-                      __html: `
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
                         (function () {
                           try {
                             var stored = localStorage.getItem("theme"); // "dark" | "light" | null
@@ -20,9 +30,9 @@ export default function Document() {
                             else document.documentElement.classList.remove("dark");
                           } catch (e) {}
                         })();`,
-                  }}
-              />
-          </Head>
+          }}
+        />
+      </Head>
       <body className="antialiased bg-background text-foreground">
         <Main />
         <NextScript />
