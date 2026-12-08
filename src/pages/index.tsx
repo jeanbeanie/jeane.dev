@@ -213,7 +213,7 @@ export default function Home({ latestPosts }: { latestPosts: PostMeta[] }) {
               <li>
                 <b>Highlights:</b>
                 {
-                  " HarmonyLib (runtime patching), log mapping by biome, automatically detects modded biomes & custom wood,loot/site spawn rule overrides"
+                  " HarmonyLib (runtime patching), log mapping by biome, automatically detects modded biomes' custom wood, loot/site spawn rule overrides"
                 }
               </li>
             </ul>
@@ -354,7 +354,7 @@ export default function Home({ latestPosts }: { latestPosts: PostMeta[] }) {
               <li>
                 <b>Highlights:</b>
                 {
-                  " XP &amp; skill tree system, boss battles every 4 pomodoro cycles, timer drift correction for backgrounded tabs"
+                  " XP & skill tree system, boss battles every 4 pomodoro cycles, timer drift correction for backgrounded tabs"
                 }
               </li>
             </ul>
