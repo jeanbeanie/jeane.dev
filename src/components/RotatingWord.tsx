@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 
+type RotatingWordProps = {
+  words: string[];
+  intervalMs?: number;
+}
+
 export default function RotatingWord({
     words,
     intervalMs = 2500,
-}: {
-    words: string[];
-    intervalMs?: number;
-    }) {
+}: RotatingWordProps) {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [visible, setVisible] = useState(true);
 
