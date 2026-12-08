@@ -162,7 +162,9 @@ export default function Home({ latestPosts }: { latestPosts: PostMeta[] }) {
               </li>
               <li>
                 <b>Highlights:</b>
-                {" runs on YouTube's free API tier ($0) while caching 75,000+ videos, admin panel with quota tracking & kill switch, no-login demo, CSRF-protected OAuth, Vitest + RTL tests"}
+                {
+                  " runs on YouTube's free API tier ($0) while caching 75,000+ videos, admin panel with quota tracking & kill switch, no-login demo, CSRF-protected OAuth, Vitest + RTL tests"
+                }
               </li>
             </ul>
             <div className="mt-5 flex flex-wrap gap-4 text-sm">
@@ -210,7 +212,9 @@ export default function Home({ latestPosts }: { latestPosts: PostMeta[] }) {
               </li>
               <li>
                 <b>Highlights:</b>
-                {" HarmonyLib (runtime patching), log mapping by biome, automatically detects modded biomes & custom wood,loot/site spawn rule overrides"}
+                {
+                  " HarmonyLib (runtime patching), log mapping by biome, automatically detects modded biomes & custom wood,loot/site spawn rule overrides"
+                }
               </li>
             </ul>
 
@@ -349,7 +353,9 @@ export default function Home({ latestPosts }: { latestPosts: PostMeta[] }) {
               </li>
               <li>
                 <b>Highlights:</b>
-                {" XP &amp; skill tree system, boss battles every 4 pomodoro cycles, timer drift correction for backgrounded tabs"}
+                {
+                  " XP &amp; skill tree system, boss battles every 4 pomodoro cycles, timer drift correction for backgrounded tabs"
+                }
               </li>
             </ul>
             <div className="mt-5 flex flex-wrap gap-4 text-sm">
