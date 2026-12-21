@@ -1,7 +1,7 @@
 ---
 title: "Shipping Good AI Code - Part 1 - The Initial Plan"
 date: "2026-12-16"
-description: "How to feed your AI agent the right artifacts, constraints, and review process to get a high quality plan before a single line of code is written."
+description: "How to feed your AI agent the right artifacts, constraints, and review process to get back a high quality plan to lay as your app's foundation."
 slug: "shipping-good-ai-code-part-1-the-initial-plan"
 ---
 
@@ -56,7 +56,7 @@ What exactly must be true to ship each individual piece of the plan? Go beyond w
 - error models
 - complex type interfaces
 
-_Real example: the ingredient shape from my recipe app, decided by me before the AI wrote anything:_
+_Real example: the ingredient shape from my recipe app, I gave the AI an exact shape to work with:_
 
 ```ts
 const IngredientSchema = z.object({
@@ -91,6 +91,6 @@ You need more layers of protection than a list of "Don't do this" attached to yo
 
 A workflow that incorporates logging issues, creating retros and postmortems, and improves upon itself automatically takes things to the next level, but that's for a future post. You now have the blueprint to building much sturdier AI generated plans.
 
-In Part 2 I'll get into that self improving workflow, plus what happens after the plan is approved and the code actually starts getting written.
+In Part 2 I'll break down how to build a self improving workflow, and dive more into what happens once the plan is approved : from writing the code, to shipping a high quality fully tested PR.
 
 Send any questions, comments, or complaints to [my Twitter/X](https://x.com/onlyjeanbean)
