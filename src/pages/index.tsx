@@ -59,6 +59,7 @@ export default function Home({ latestPosts }: { latestPosts: PostMeta[] }) {
               <span className="chip">React</span>
               <span className="chip">React Router</span>
               <span className="chip">Next.js</span>
+              <span className="chip">Material UI</span>
               <span className="chip">TypeScript</span>
               <span className="chip">Vite</span>
               <span className="chip">Tailwind</span>
@@ -79,13 +80,14 @@ export default function Home({ latestPosts }: { latestPosts: PostMeta[] }) {
             <div className="mt-4 flex flex-wrap gap-2">
               <span className="chip">Jest</span>
               <span className="chip">Vitest</span>
-              <span className="chip">Component Testing</span>
+              <span className="chip">React Testing Library</span>
+              <span className="chip">Supertest</span>
+              <span className="chip">Sentry / Grafana</span>
               <span className="chip">Debugging</span>
               <span className="chip">CI/CD</span>
               <span className="chip">Git</span>
               <span className="chip">Production Fixes</span>
               <span className="chip">GitHub Actions</span>
-              <span className="chip">Copilot</span>
             </div>
             <p className="mt-4 text-sm text-foreground/60">
               I focus on writing clean, maintainable code by utilizing testing
@@ -99,9 +101,12 @@ export default function Home({ latestPosts }: { latestPosts: PostMeta[] }) {
               <span className="chip">Node</span>
               <span className="chip">Express</span>
               <span className="chip">REST</span>
+              <span className="chip">GraphQL</span>
               <span className="chip">Postgres</span>
+              <span className="chip">MySQL</span>
               <span className="chip">Zod</span>
               <span className="chip">Docker</span>
+              <span className="chip">AWS (S3, IAM)</span>
               <span className="chip">Railway</span>
               <span className="chip">OAuth</span>
             </div>
@@ -118,10 +123,13 @@ export default function Home({ latestPosts }: { latestPosts: PostMeta[] }) {
               <span className="chip">C#</span>
               <span className="chip">Lua</span>
               <span className="chip">LangChain</span>
+              <span className="chip">OpenAI API</span>
               <span className="chip">LangGraph</span>
+              <span className="chip">Copilot</span>
+              <span className="chip">Claude Code</span>
               <span className="chip">Ruby on Rails</span>
               <span className="chip">PHP (LAMP)</span>
-              <span className="chip">Bash / Vim</span>
+              <span className="chip">Linux / Bash / Vim</span>
             </div>
             <p className="mt-4 text-sm text-foreground/60">
               Always poking at something new, whether it&apos;s a language, an
